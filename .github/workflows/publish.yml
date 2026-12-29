@@ -37,5 +37,5 @@ jobs:
           head -n 1 <<< "$info"
           grep -Fq "package: name='com.falconova.$app' versionCode='$code'" <<< "$info"
           ! grep -q '^application-debuggable' <<< "$info" || exit 1
-          printf 'sha256: %s\n' "$(sha256sum "$file" | cut -d' ' -f1)" > notes.md
+          printf '[[mandatory]]\nsha256: %s\n' "$(sha256sum "$file" | cut -d' ' -f1)" > notes.md
           gh release create "$RELEASE_TAG" "$file" --verify-tag --title "Falconova $app 1.0.$code" --notes-file notes.md
